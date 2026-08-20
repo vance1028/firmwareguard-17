@@ -10,11 +10,9 @@ func CloneArtifact(value Artifact) Artifact {
 	return clone
 }
 
-func CloneCampaign(value Campaign, shareDevices bool) Campaign {
+func CloneCampaign(value Campaign) Campaign {
 	clone := value
-	if !shareDevices {
-		clone.DeviceIDs = append([]string(nil), value.DeviceIDs...)
-	}
+	clone.DeviceIDs = append([]string(nil), value.DeviceIDs...)
 	return clone
 }
 
