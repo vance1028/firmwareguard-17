@@ -69,7 +69,7 @@ func (s *Store) PutCampaign(campaign Campaign) error {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	s.campaigns[campaign.ID] = CloneCampaign(campaign)
+	s.campaigns[campaign.ID] = CloneCampaign(campaign, true)
 	return nil
 }
 
@@ -77,7 +77,7 @@ func (s *Store) Campaign(id string) (Campaign, bool) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	campaign, ok := s.campaigns[id]
-	return CloneCampaign(campaign), ok
+	return CloneCampaign(campaign, true), ok
 }
 
 func (s *Store) UpdateCampaign(id string, expected int64, update func(*Campaign) error) error {
@@ -94,7 +94,7 @@ func (s *Store) UpdateCampaign(id string, expected int64, update func(*Campaign)
 		return err
 	}
 	campaign.Version++
-	s.campaigns[id] = CloneCampaign(campaign)
+	s.campaigns[id] = CloneCampaign(campaign, true)
 	return nil
 }
 
